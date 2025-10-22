@@ -1,0 +1,213 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:SCH-.{project}.-.YYYY.-.####",
+ "creation": "2025-01-22 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "project_section",
+  "project",
+  "boq",
+  "cost_center",
+  "column_break_1",
+  "schedule_start_date",
+  "schedule_end_date",
+  "total_duration_days",
+  "status",
+  "section_break_tasks",
+  "task_html",
+  "section_break_summary",
+  "total_tasks",
+  "completed_tasks",
+  "in_progress_tasks",
+  "column_break_summary",
+  "overall_progress_percent",
+  "critical_path_duration",
+  "schedule_variance_days",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "project_section",
+   "fieldtype": "Section Break",
+   "label": "Project Details"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Project",
+   "options": "Project",
+   "reqd": 1
+  },
+  {
+   "fieldname": "boq",
+   "fieldtype": "Link",
+   "label": "Bill of Quantity",
+   "options": "Bill of Quantity",
+   "description": "Link to project BOQ for task-to-BOQ item mapping"
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "fetch_from": "project.cost_center",
+   "label": "Cost Center",
+   "options": "Cost Center",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "schedule_start_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Schedule Start Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "schedule_end_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Schedule End Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "total_duration_days",
+   "fieldtype": "Int",
+   "label": "Total Duration (Days)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Draft\nActive\nOn Hold\nCompleted\nCancelled",
+   "default": "Draft"
+  },
+  {
+   "fieldname": "section_break_tasks",
+   "fieldtype": "Section Break",
+   "label": "Schedule Tasks",
+   "description": "Tasks are managed as ERPNext Task documents linked to this schedule. Use 'Generate from BOQ' or create Tasks manually."
+  },
+  {
+   "fieldname": "task_html",
+   "fieldtype": "HTML",
+   "label": "Tasks",
+   "options": "<div class=\"text-muted\">Tasks will be displayed here. Click 'Generate from BOQ' to create tasks, or create Task documents manually and link them to this schedule.</div>"
+  },
+  {
+   "fieldname": "section_break_summary",
+   "fieldtype": "Section Break",
+   "label": "Summary"
+  },
+  {
+   "fieldname": "total_tasks",
+   "fieldtype": "Int",
+   "label": "Total Tasks",
+   "read_only": 1
+  },
+  {
+   "fieldname": "completed_tasks",
+   "fieldtype": "Int",
+   "label": "Completed Tasks",
+   "read_only": 1
+  },
+  {
+   "fieldname": "in_progress_tasks",
+   "fieldtype": "Int",
+   "label": "In Progress Tasks",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_summary",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "overall_progress_percent",
+   "fieldtype": "Percent",
+   "label": "Overall Progress %",
+   "read_only": 1,
+   "precision": 2
+  },
+  {
+   "fieldname": "critical_path_duration",
+   "fieldtype": "Int",
+   "label": "Critical Path Duration (Days)",
+   "read_only": 1,
+   "description": "Calculated from task dependencies"
+  },
+  {
+   "fieldname": "schedule_variance_days",
+   "fieldtype": "Int",
+   "label": "Schedule Variance (Days)",
+   "read_only": 1,
+   "description": "Positive = ahead, Negative = behind"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Project Schedule",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2025-01-22 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Construction",
+ "name": "Project Schedule",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Construction Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1,
+   "amend": 1,
+   "cancel": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Site Engineer",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Executive",
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

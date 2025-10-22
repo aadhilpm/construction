@@ -1,0 +1,72 @@
+{
+ "actions": [],
+ "creation": "2025-01-22 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "resource_type",
+  "resource",
+  "allocation_percent",
+  "column_break_1",
+  "planned_hours",
+  "actual_hours"
+ ],
+ "fields": [
+  {
+   "fieldname": "resource_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Resource Type",
+   "options": "Manpower\nEquipment\nMaterial",
+   "reqd": 1
+  },
+  {
+   "fieldname": "resource",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Resource",
+   "reqd": 1,
+   "description": "Employee, Asset, or Item name"
+  },
+  {
+   "fieldname": "allocation_percent",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Allocation %",
+   "precision": 2,
+   "description": "Percentage of time/capacity allocated to this task"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "planned_hours",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Planned Hours",
+   "precision": 2,
+   "description": "Planned man-hours or machine-hours"
+  },
+  {
+   "fieldname": "actual_hours",
+   "fieldtype": "Float",
+   "label": "Actual Hours",
+   "precision": 2,
+   "description": "Actual hours worked/used"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-01-22 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Construction",
+ "name": "Resource Allocation",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

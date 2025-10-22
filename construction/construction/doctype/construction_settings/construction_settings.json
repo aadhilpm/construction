@@ -1,0 +1,99 @@
+{
+ "actions": [],
+ "creation": "2025-01-22 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "billing_section",
+  "default_retention_percent",
+  "section_break_accounts",
+  "customer_retention_account",
+  "supplier_retention_account",
+  "section_break_stock",
+  "allow_over_issue_against_boq",
+  "site_warehouse_field_on_project"
+ ],
+ "fields": [
+  {
+   "fieldname": "billing_section",
+   "fieldtype": "Section Break",
+   "label": "Billing Defaults"
+  },
+  {
+   "fieldname": "default_retention_percent",
+   "fieldtype": "Float",
+   "label": "Default Retention %",
+   "precision": 2,
+   "default": "5",
+   "description": "Default retention percentage for progress bills and subcontractor bills"
+  },
+  {
+   "fieldname": "section_break_accounts",
+   "fieldtype": "Section Break",
+   "label": "Retention Accounts"
+  },
+  {
+   "fieldname": "customer_retention_account",
+   "fieldtype": "Link",
+   "label": "Customer Retention Account",
+   "options": "Account",
+   "description": "Liability account for customer retention (you hold money from customer)"
+  },
+  {
+   "fieldname": "supplier_retention_account",
+   "fieldtype": "Link",
+   "label": "Supplier Retention Account",
+   "options": "Account",
+   "description": "Asset account for supplier retention (you hold money from supplier)"
+  },
+  {
+   "fieldname": "section_break_stock",
+   "fieldtype": "Section Break",
+   "label": "Stock Settings"
+  },
+  {
+   "fieldname": "allow_over_issue_against_boq",
+   "fieldtype": "Check",
+   "label": "Allow Over Issue Against BOQ",
+   "default": "0",
+   "description": "Allow material issue exceeding BOQ quantities"
+  },
+  {
+   "fieldname": "site_warehouse_field_on_project",
+   "fieldtype": "Data",
+   "label": "Site Warehouse Field on Project",
+   "default": "site_warehouse",
+   "description": "Field name on Project DocType that stores the site warehouse"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2025-01-22 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Construction",
+ "name": "Construction Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Construction Manager"
+  }
+ ],
+ "quick_entry": 0,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

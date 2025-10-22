@@ -5,3 +5,8 @@
 tags
 node_modules
 __pycache__
+
+# Development documentation (keep only README.md in repo)
+WORKSPACE.md
+COMPLETE_APP_SUMMARY.md
+ARCHITECTURE.md

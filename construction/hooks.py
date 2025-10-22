@@ -8,7 +8,7 @@ app_license = "mit"
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["erpnext"]
 
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -83,7 +83,36 @@ app_license = "mit"
 # ------------
 
 # before_install = "construction.install.before_install"
-# after_install = "construction.install.after_install"
+after_install = "construction.install.after_install"
+
+# Fixtures
+# --------
+# Export fixtures for standard roles and custom fields
+
+fixtures = [
+	{
+		"dt": "Role",
+		"filters": [
+			["name", "in", [
+				"Construction Manager",
+				"Site Engineer",
+				"Quantity Surveyor",
+				"Commercial",
+				"Storekeeper",
+				"Executive"
+			]]
+		]
+	},
+	{
+		"dt": "Custom Field",
+		"filters": [
+			["name", "in", [
+				"Project-site_warehouse",
+				"Stock Entry Detail-boq_item"
+			]]
+		]
+	}
+]
 
 # Uninstallation
 # ------------
@@ -137,13 +166,14 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+	"Progress Bill": {
+		"on_submit": "construction.construction.doctype.progress_bill.progress_bill.on_submit"
+	},
+	"Subcontractor Bill": {
+		"on_submit": "construction.construction.doctype.subcontractor_bill.subcontractor_bill.on_submit"
+	}
+}
 
 # Scheduled Tasks
 # ---------------
